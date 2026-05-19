@@ -60,6 +60,35 @@
     margin-top: -2px;
   }
 
+  .invited {
+    width: 100%;
+    background: var(--red);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .invited-label {
+    font-family: "Righteous", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  .invited-name {
+    font-family: "Alfa Slab One", serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--cream);
+  }
+
   .coupon {
     width: 100%;
     background: var(--navy);
@@ -245,6 +274,11 @@
     <h1 class="title">DECADE KILLA</h1>
     <div class="subtitle">半 額 ク ー ポ ン</div>
 
+    <section class="invited" aria-label="招待元">
+      <span class="invited-label">Invited by</span>
+      <span class="invited-name">YOKOHAMA BEER</span>
+    </section>
+
     <section class="coupon" aria-label="50%オフクーポン">
       <div class="coupon-label">Door Charge</div>
       <div class="coupon-value">50<span class="pct">%</span> OFF</div>
@@ -279,10 +313,6 @@
             <span class="genre-tag decade">10s</span>
           </div>
         </div>
-      </div>
-      <div class="info-row">
-        <div class="info-key">Sponsor</div>
-        <div class="info-val">YOKOHAMA BEER — Brewed for Yokohama</div>
       </div>
     </section>
 
