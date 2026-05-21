@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ead0">
+<meta name="robots" content="noindex, nofollow">
+<title>DECADE KILLA — フリーゲスト (HiDE Kawada)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Righteous&family=DM+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ead0;
+    --cream-2: #ece0bf;
+    --navy: #1d2a4e;
+    --navy-2: #243466;
+    --red: #e85a4f;
+    --red-2: #d94c3d;
+    --orange: #f4a261;
+    --teal: #1d6975;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: "DM Sans", "Noto Sans JP", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(232, 90, 79, 0.15) 0%, transparent 35%),
+      radial-gradient(circle at 100% 100%, rgba(29, 105, 117, 0.15) 0%, transparent 35%);
+  }
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 8px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .title {
+    font-family: "Alfa Slab One", serif;
+    color: var(--navy);
+    line-height: 0.92;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-shadow: 3px 3px 0 var(--red);
+    margin: 0;
+    font-size: clamp(32px, 9vw, 42px);
+  }
+  .subtitle {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-align: center;
+    margin-top: -2px;
+  }
+
+  .invited {
+    width: 100%;
+    background: var(--teal);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .invited-label {
+    font-family: "Righteous", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  .invited-name {
+    font-family: "Alfa Slab One", serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--cream);
+  }
+  .invited-sub {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    background: rgba(29, 42, 78, 0.45);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .coupon {
+    width: 100%;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 14px;
+    padding: 14px 18px 16px;
+    text-align: center;
+    box-shadow: 0 8px 0 var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+  .coupon::before, .coupon::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--cream);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .coupon::before { left: -10px; }
+  .coupon::after { right: -10px; }
+
+  .coupon-label {
+    font-family: "Righteous", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+  .coupon-value {
+    font-family: "Alfa Slab One", serif;
+    font-size: clamp(44px, 13vw, 58px);
+    line-height: 1;
+    color: var(--cream);
+    margin: 2px 0 2px;
+    letter-spacing: 2px;
+  }
+  .coupon-value .accent { color: var(--red); }
+  .coupon-note {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--cream);
+    margin-top: 2px;
+  }
+  .coupon-sub {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--cream);
+    opacity: 0.78;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .clock {
+    width: 100%;
+    background: var(--cream);
+    border: 3px solid var(--navy);
+    border-radius: 12px;
+    padding: 10px 16px 12px;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--navy);
+  }
+  .clock-label {
+    font-family: "Righteous", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--navy);
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+  .clock-date {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+  .clock-time {
+    font-family: "Alfa Slab One", serif;
+    font-size: clamp(36px, 11vw, 48px);
+    line-height: 1;
+    color: var(--red);
+    margin-top: 2px;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event {
+    width: 100%;
+    background: var(--teal);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .event-date {
+    font-family: "Alfa Slab One", serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+  .event-meta {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 11px;
+    margin-top: 2px;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+  }
+
+  .info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 10px;
+    background: rgba(29, 42, 78, 0.05);
+    border-left: 3px solid var(--navy);
+    border-radius: 6px;
+  }
+  .info-key {
+    font-family: "Righteous", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    opacity: 0.7;
+    text-transform: uppercase;
+    flex: 0 0 50px;
+    padding-top: 2px;
+  }
+  .info-val {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 12px;
+    color: var(--navy);
+    flex: 1;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+  .info-val .accent { color: var(--red); font-weight: 700; }
+
+  .genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .genre-tag {
+    font-family: "Righteous", sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    background: var(--navy);
+    color: var(--cream);
+    padding: 3px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+  }
+  .genre-tag.decade { background: var(--red); }
+
+  .tagline {
+    font-family: "Righteous", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--navy);
+    opacity: 0.6;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .tagline .star { color: var(--red); }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">DECADE KILLA</h1>
+    <div class="subtitle">フ リ ー ゲ ス ト</div>
+
+    <section class="invited" aria-label="招待元DJ">
+      <span class="invited-label">Guest of</span>
+      <span class="invited-name">HiDE Kawada</span>
+      <span class="invited-sub">フリーゲスト枠</span>
+    </section>
+
+    <section class="coupon" aria-label="フリーゲスト">
+      <div class="coupon-label">Door Charge</div>
+      <div class="coupon-value"><span class="accent">FREE</span></div>
+      <div class="coupon-note">¥2,000 → 入場無料</div>
+      <div class="coupon-sub">この画面を入口スタッフにお見せください<br>（スクリーンショット可）</div>
+    </section>
+
+    <section class="clock" aria-label="現在時刻">
+      <div class="clock-label">Current Time (JST)</div>
+      <div class="clock-date" id="date">—</div>
+      <div class="clock-time" id="time">--:--:--</div>
+    </section>
+
+    <section class="event" aria-label="イベント情報">
+      <div class="event-date">2026 / 05 / 23 (SAT)</div>
+      <div class="event-meta">18:00 – 23:30 @ Boogie 54 Yokohama</div>
+    </section>
+
+    <section class="info" aria-label="イベント詳細">
+      <div class="info-row">
+        <div class="info-key">DJs</div>
+        <div class="info-val">UE / KEIGO / HiDE Kawada / 09 / 鍋奉行 / SHIMAMU</div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Music</div>
+        <div class="info-val">
+          R&amp;B · HIP HOP · FUNK · SOUL
+          <div class="genres">
+            <span class="genre-tag decade">80s</span>
+            <span class="genre-tag decade">90s</span>
+            <span class="genre-tag decade">00s</span>
+            <span class="genre-tag decade">10s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="tagline"><span class="star">★</span> GOOD MUSIC · GOOD PEOPLE · GOOD TIMES <span class="star">★</span></p>
+  </main>
+
+<script>
+  (function () {
+    var weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+    var dateEl = document.getElementById("date");
+    var timeEl = document.getElementById("time");
+
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function tick() {
+      var now = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })
+      );
+      var y = now.getFullYear();
+      var m = pad(now.getMonth() + 1);
+      var d = pad(now.getDate());
+      var w = weekdays[now.getDay()];
+      var hh = pad(now.getHours());
+      var mm = pad(now.getMinutes());
+      var ss = pad(now.getSeconds());
+      dateEl.textContent = y + " / " + m + " / " + d + " (" + w + ")";
+      timeEl.textContent = hh + ":" + mm + ":" + ss;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
