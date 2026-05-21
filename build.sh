@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 DJS=("UE" "KEIGO" "HiDE Kawada" "09" "鍋奉行" "SHIMAMU" "Yuuki")
-FREE_DJS=("HiDE Kawada")
+FREE_DJS=("HiDE Kawada" "UE")
 
 # README.md から token を再利用する。prefix で半額(x) / フリー(xf)を区別。
 readme_lookup_token() {

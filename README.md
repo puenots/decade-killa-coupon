@@ -23,6 +23,7 @@ QRコード経由でアクセスする一般用ページ + DJ別の関係者専�
 | DJ | トークン | URL |
 |----|---------|-----|
 | HiDE Kawada | ba0a01 | https://puenots.github.io/decade-killa-coupon/xf-ba0a01/ |
+| UE | 053623 | https://puenots.github.io/decade-killa-coupon/xf-053623/ |
 
 ## ビルド
 
