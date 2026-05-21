@@ -16,6 +16,7 @@ QRコード経由でアクセスする一般用ページ + DJ別の関係者専�
 | 09 | 32f6d2 | https://puenots.github.io/decade-killa-coupon/x-32f6d2/ |
 | 鍋奉行 | f44ff1 | https://puenots.github.io/decade-killa-coupon/x-f44ff1/ |
 | SHIMAMU | 20d8e2 | https://puenots.github.io/decade-killa-coupon/x-20d8e2/ |
+| Yuuki | e018b5 | https://puenots.github.io/decade-killa-coupon/x-e018b5/ |
 
 ## ビルド
 

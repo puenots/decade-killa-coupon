@@ -6,7 +6,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-DJS=("UE" "KEIGO" "HiDE Kawada" "09" "鍋奉行" "SHIMAMU")
+DJS=("UE" "KEIGO" "HiDE Kawada" "09" "鍋奉行" "SHIMAMU" "Yuuki")
 
 readme_lookup_token() {
   local dj="$1"
