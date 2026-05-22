@@ -2,6 +2,7 @@
 # DJ別ページを生成する。
 # - 半額クーポン (関係者専用): _template.html        → x-${token}/
 # - フリーゲスト枠            : _template_free.html  → xf-${token}/
+# - 女性限定クーポン (¥1,500) : _template_women.html → xw-${token}/
 # 既存トークンは README.md から再利用し、URLを固定保持する（冪等）。
 
 set -euo pipefail
@@ -10,6 +11,7 @@ cd "$(dirname "$0")"
 
 DJS=("UE" "KEIGO" "HiDE Kawada" "09" "鍋奉行" "SHIMAMU" "Yuuki")
 FREE_DJS=("HiDE Kawada" "UE")
+WOMEN_DJS=("UE")
 
 # README.md から token を再利用する。prefix で半額(x) / フリー(xf)を区別。
 readme_lookup_token() {
@@ -36,7 +38,8 @@ readme_lookup_token() {
 # (dj, token) を1行ずつ書く一時ファイル（macOS bash 3.2 で連想配列が使えないため）
 half_map=$(mktemp)
 free_map=$(mktemp)
-trap 'rm -f "$half_map" "$free_map"' EXIT
+women_map=$(mktemp)
+trap 'rm -f "$half_map" "$free_map" "$women_map"' EXIT
 
 generate() {
   local dj="$1"
@@ -69,6 +72,10 @@ for dj in "${FREE_DJS[@]}"; do
   generate "$dj" "xf" "_template_free.html" "$free_map"
 done
 
+for dj in "${WOMEN_DJS[@]}"; do
+  generate "$dj" "xw" "_template_women.html" "$women_map"
+done
+
 {
   echo "# DECADE KILLA — 関係者専用URL一覧"
   echo
@@ -93,6 +100,14 @@ done
   while IFS=$'\t' read -r dj token; do
     echo "| ${dj} | ${token} | https://puenots.github.io/decade-killa-coupon/xf-${token}/ |"
   done < "$free_map"
+  echo
+  echo "**DJ別 女性限定クーポン (¥1,500):**"
+  echo
+  echo "| DJ | トークン | URL |"
+  echo "|----|---------|-----|"
+  while IFS=$'\t' read -r dj token; do
+    echo "| ${dj} | ${token} | https://puenots.github.io/decade-killa-coupon/xw-${token}/ |"
+  done < "$women_map"
   echo
   echo "## ビルド"
   echo

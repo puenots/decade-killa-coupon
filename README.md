@@ -25,6 +25,12 @@ QRコード経由でアクセスする一般用ページ + DJ別の関係者専�
 | HiDE Kawada | ba0a01 | https://puenots.github.io/decade-killa-coupon/xf-ba0a01/ |
 | UE | 053623 | https://puenots.github.io/decade-killa-coupon/xf-053623/ |
 
+**DJ別 女性限定クーポン (¥1,500):**
+
+| DJ | トークン | URL |
+|----|---------|-----|
+| UE | b39216 | https://puenots.github.io/decade-killa-coupon/xw-b39216/ |
+
 ## ビルド
 
 ```bash
